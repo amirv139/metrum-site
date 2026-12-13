@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrum | Step-by-step AI guidance for manufacturing</title>
+<meta name="description" content="Metrum is an AI guidance system that walks manufacturing workers through every job one verified step at a time. Built first for CNC machining. Join the waitlist.">
+<meta property="og:title" content="Metrum | Every job. Done right. Step by step.">
+<meta property="og:description" content="AI guidance that walks your workers through every job, one verified step at a time. Now accepting founding manufacturing partners.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --bg-2:#0b0b0b;
+  --card:rgba(255,255,255,.035);
+  --stroke:rgba(255,255,255,.09);
+  --orange:#ff6b00;
+  --orange-2:#ff8a2b;
+  --orange-3:#ffb070;
+  --white:#ffffff;
+  --muted:rgba(255,255,255,.62);
+  --dim:rgba(255,255,255,.4);
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--orange);color:#000}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-2)}
+.eyebrow::before{content:"";width:6px;height:6px;background:var(--orange);transform:rotate(45deg);box-shadow:0 0 12px var(--orange)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04}
+h2{font-size:clamp(36px,5.2vw,68px);margin:18px 0 22px}
+h2 .soft{color:var(--dim)}
+.lead{font-size:18px;color:var(--muted);max-width:600px;font-weight:400}
+section{position:relative}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font:600 15px/1 Inter,sans-serif;padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .3s,color .3s;will-change:transform}
+.btn svg{width:16px;height:16px;transition:transform .3s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-orange{background:var(--orange);color:#0a0a0a;box-shadow:0 0 0 1px rgba(255,160,80,.4) inset,0 10px 40px -8px rgba(255,107,0,.65)}
+.btn-orange:hover{background:var(--orange-2);box-shadow:0 0 0 1px rgba(255,190,120,.6) inset,0 14px 50px -6px rgba(255,107,0,.85)}
+.btn-line{border-color:rgba(255,255,255,.16);color:#fff;background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.btn-line:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
+
+/* nav */
+.nav-shell{position:fixed;top:18px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding:0 18px;pointer-events:none}
+.nav{pointer-events:auto;width:100%;max-width:1120px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;border-radius:999px;border:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s,max-width .5s cubic-bezier(.7,0,.2,1)}
+.nav.scrolled{background:rgba(12,12,12,.66);border-color:var(--stroke);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);max-width:980px}
+.nav img{height:19px;width:auto}
+.nav-links{display:flex;gap:34px;font-size:14px;color:var(--muted)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:12px 20px;font-size:14px}
+
+/* ============ HERO ============ */
+.hero{height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.beam{position:absolute;top:-30%;left:-12%;width:75vw;height:150%;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,236,215,.06) 28%,transparent 55%);filter:blur(28px);transform:rotate(-8deg);transform-origin:top left;mix-blend-mode:screen;animation:beam 7s ease-in-out infinite}
+.beam.b2{left:auto;right:-20%;width:55vw;transform:rotate(14deg) scaleX(-1);opacity:.45;animation-delay:-3s}
+@keyframes beam{0%,100%{opacity:.85}50%{opacity:.55}}
+.cursor-glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.14),transparent 60%);transform:translate(-50%,-50%);left:50%;top:40%;transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1)}
+canvas#dust{position:absolute;inset:0;width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+#gear{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gear-glow{position:absolute;left:50%;bottom:-38vh;width:min(1300px,140vw);height:80vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,107,0,.42),rgba(255,107,0,.1) 45%,transparent 70%);filter:blur(30px)}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--bg))}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:0 24px;margin-top:-14vh;will-change:transform,opacity,filter}
+.hero h1{font-size:clamp(46px,8vw,112px);margin:0 0 26px;letter-spacing:-.05em;line-height:.98}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .w{display:inline-block}
+.hero h1 .grad{background:linear-gradient(180deg,#fff 20%,var(--orange-3) 80%,var(--orange) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:620px;margin:0 auto 38px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue i{width:1px;height:42px;background:linear-gradient(var(--orange),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ MARQUEE ============ */
+.marquee{padding:46px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);overflow:hidden;background:var(--bg)}
+.marquee-label{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-bottom:26px}
+.track{display:flex;gap:64px;width:max-content;animation:marq 38s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:64px;font-size:clamp(20px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;color:rgba(255,255,255,.55);white-space:nowrap}
+.track span::after{content:"";width:8px;height:8px;background:var(--orange);transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============ STATEMENT ============ */
+.statement{padding:180px 0 160px}
+.statement p{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.035em;line-height:1.14;max-width:1100px}
+.statement .word{opacity:.14;transition:none}
+.statement .hl{color:var(--orange-2)}
+
+/* ============ CARDS (spotlight border) ============ */
+.spot{position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));isolation:isolate;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-20%),rgba(255,140,50,.95),rgba(255,255,255,.1) 45%,rgba(255,255,255,.06));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+.spot::after{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,-30%),rgba(255,107,0,.09),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.spot:hover::after{opacity:1}
+
+/* ============ PROBLEM ============ */
+.problem{padding:40px 0 160px}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:64px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(250px,auto);gap:18px}
+.b{padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+.b .num{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.12em}
+.b h3{font-size:24px;letter-spacing:-.025em;margin:auto 0 12px;padding-top:40px}
+.b p{color:var(--muted);font-size:15.5px;max-width:460px}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.25);color:var(--orange-2)}
+.ic svg{width:22px;height:22px}
+.b-top{display:flex;justify-content:space-between;align-items:flex-start}
+.stat{position:relative}
+.stat .big{font-size:clamp(90px,12vw,170px);font-weight:600;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .big em{font-style:normal;background:linear-gradient(180deg,var(--orange-3),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{font-size:17px;max-width:520px;margin-top:18px}
+.src{display:block;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim)}
+.stat .halo{position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.35),transparent 62%);filter:blur(20px);pointer-events:none}
+
+/* ============ HOW (sticky) ============ */
+.how{padding:140px 0;background:linear-gradient(180deg,var(--bg),#080604 50%,var(--bg))}
+.how-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px}
+.how-left{position:sticky;top:140px;align-self:start}
+.how-steps{position:relative;padding-left:44px}
+.rail{position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--stroke)}
+.rail i{position:absolute;inset:0;background:linear-gradient(var(--orange-3),var(--orange));transform-origin:top;transform:scaleY(0);box-shadow:0 0 14px var(--orange)}
+.hs{position:relative;padding:44px 0 64px;opacity:.28;transition:opacity .6s}
+.hs.on{opacity:1}
+.hs::before{content:"";position:absolute;left:-49px;top:56px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid rgba(255,255,255,.25);transition:all .5s}
+.hs.on::before{background:var(--orange);border-color:var(--orange-3);box-shadow:0 0 0 6px rgba(255,107,0,.15),0 0 20px var(--orange)}
+.hs .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--orange-2)}
+.hs h3{font-size:clamp(30px,3.4vw,44px);margin:14px 0 16px}
+.hs p{font-size:17px;color:var(--muted);max-width:520px}
+.hs .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.hs .tags span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--stroke);color:var(--muted)}
+
+/* ============ BENEFITS ============ */
+.benefits{padding:150px 0}
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ben{padding:38px 34px 40px}
+.ben .who{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.ben h3{font-size:27px;margin:18px 0 26px}
+.ben ul{list-style:none;display:grid;gap:15px}
+.ben li{display:flex;gap:12px;color:var(--muted);font-size:15.5px}
+.ben li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--orange)}
+
+/* ============ ROADMAP ============ */
+.road{padding:120px 0 150px}
+.road-line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:70px}
+.road-line .bar{position:absolute;left:0;right:0;top:7px;height:1px;background:var(--stroke)}
+.road-line .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--orange),var(--orange-3) 40%,rgba(255,255,255,.2));transform-origin:left;transform:scaleX(0)}
+.ph{position:relative;padding-top:42px}
+.ph::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid rgba(255,255,255,.3)}
+.ph.now::before{background:var(--orange);border-color:var(--orange-3);box-shadow:0 0 0 7px rgba(255,107,0,.14),0 0 24px var(--orange)}
+.ph .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.ph.now .when{color:var(--orange-2)}
+.ph h3{font-size:22px;margin:12px 0 10px;letter-spacing:-.02em}
+.ph p{color:var(--muted);font-size:15px}
+
+/* ============ CTA BAND ============ */
+.cta{padding:60px 0 140px}
+.cta-box{position:relative;border-radius:32px;padding:110px 40px;text-align:center;overflow:hidden;border:1px solid var(--stroke);background:#080808}
+.cta-box .orb{position:absolute;left:50%;top:100%;width:1100px;height:1100px;transform:translate(-50%,-22%);border-radius:50%;background:radial-gradient(circle at 50% 0%,rgba(255,150,60,.85),rgba(255,107,0,.35) 22%,rgba(255,107,0,.06) 45%,transparent 60%);box-shadow:inset 0 2px 1px rgba(255,255,255,.6)}
+.cta-box .orb::before{content:"";position:absolute;inset:0;border-radius:50%;border-top:1px solid rgba(255,220,180,.8);filter:blur(.5px)}
+.cta-box h2{position:relative;max-width:820px;margin:18px auto 20px}
+.cta-box .lead{position:relative;margin:0 auto 40px}
+.cta-box .perks{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin-bottom:44px;font-size:14.5px;color:rgba(255,255,255,.8)}
+.cta-box .perks span{display:flex;align-items:center;gap:9px}
+.cta-box .perks span::before{content:"";width:6px;height:6px;background:var(--orange);transform:rotate(45deg)}
+
+/* ============ WAITLIST ============ */
+.waitlist{padding:120px 0 150px}
+.wl-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px;align-items:start}
+.wl-left{position:sticky;top:130px}
+.wl-left ul{list-style:none;margin-top:34px;display:grid;gap:16px}
+.wl-left li{display:flex;gap:12px;color:var(--muted);font-size:15px}
+.wl-left li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--orange)}
+form.spot{padding:44px}
+fieldset{border:0;margin-bottom:40px}
+legend{display:flex;align-items:center;gap:14px;width:100%;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-2);margin-bottom:22px}
+legend::after{content:"";flex:1;height:1px;background:var(--stroke)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;align-items:end}
+.field{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.row .field{margin-bottom:0}
+label,.q{font-size:14px;font-weight:500;color:#fff}
+label small,.q small{font-weight:400;color:var(--dim)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:15px;color:#fff;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);transition:border-color .25s,background .25s,box-shadow .25s}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.3)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);background:rgba(255,107,0,.05);box-shadow:0 0 0 4px rgba(255,107,0,.14)}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23ffffff' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+select option{background:#111;color:#fff}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:rgba(255,255,255,.8);cursor:pointer;transition:all .25s}
+.chip span:hover{border-color:rgba(255,255,255,.35);color:#fff}
+.chip input:checked+span{background:var(--orange);border-color:var(--orange);color:#0a0a0a;font-weight:600;box-shadow:0 6px 24px -6px rgba(255,107,0,.7)}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(255,107,0,.3)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--muted);font-weight:400;margin:4px 0 28px;cursor:pointer}
+.consent input{margin-top:3px;width:17px;height:17px;accent-color:var(--orange)}
+form .btn-orange{width:100%;justify-content:center;padding:18px;font-size:16px}
+.form-msg{display:none;margin-top:16px;font-size:14px;padding:13px 16px;border-radius:12px}
+.form-msg.err{display:block;background:rgba(255,70,50,.08);border:1px solid rgba(255,90,70,.3);color:#ffb4a8}
+.success{display:none;text-align:center;padding:80px 34px}
+.success .tick{width:70px;height:70px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,107,0,.12);border:1px solid rgba(255,107,0,.4);color:var(--orange-2);box-shadow:0 0 60px rgba(255,107,0,.35)}
+.success .tick svg{width:30px;height:30px}
+.success h3{font-size:32px;margin-bottom:12px}
+.success p{color:var(--muted);max-width:430px;margin:0 auto}
+
+/* ============ FAQ ============ */
+.faq{padding:120px 0 160px}
+.faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px}
+.qa{border-bottom:1px solid var(--stroke)}
+.qa:first-child{border-top:1px solid var(--stroke)}
+.qa button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;cursor:pointer;font-size:19px;font-weight:500;letter-spacing:-.015em;transition:color .25s}
+.qa button:hover{color:var(--orange-3)}
+.qa button:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.pm{position:relative;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--stroke);transition:all .35s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:#fff;transform:translate(-50%,-50%);transition:transform .35s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa.open .pm{background:var(--orange);border-color:var(--orange)}
+.qa.open .pm::before,.qa.open .pm::after{background:#0a0a0a}
+.qa.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.ans{height:0;overflow:hidden;transition:height .45s cubic-bezier(.6,0,.2,1)}
+.ans p{padding:0 50px 28px 0;color:var(--muted);font-size:16px;max-width:680px}
+
+/* ============ FOOTER ============ */
+footer{position:relative;padding:90px 0 36px;border-top:1px solid var(--stroke);overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot img{height:22px;width:auto;margin-bottom:18px}
+.foot p{color:var(--muted);font-size:14.5px;max-width:330px}
+.foot-links{display:flex;gap:70px;font-size:14.5px}
+.foot-links div{display:grid;gap:12px;align-content:start}
+.foot-links strong{font-size:12px;font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.foot-links a{color:rgba(255,255,255,.8);transition:color .25s}
+.foot-links a:hover{color:var(--orange-2)}
+.giant{margin-top:90px;font-size:clamp(90px,21vw,320px);font-weight:700;letter-spacing:-.06em;line-height:.8;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.copy{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-top:30px}
+
+/* reveal default (JS animates) */
+.rv{will-change:transform,opacity}
+
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .head,.how-grid,.wl-grid,.faq-grid{grid-template-columns:1fr;gap:30px}
+  .how-left,.wl-left{position:static}
+  .bento{grid-template-columns:1fr 1fr}
+  .b1{grid-column:span 2}.b2,.b3,.b4,.b5{grid-column:span 1}
+  .ben-grid{grid-template-columns:1fr}
+  .road-line{grid-template-columns:1fr 1fr;row-gap:50px}
+  .road-line .bar{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .bento{grid-template-columns:1fr}
+  .b1,.b2,.b3,.b4,.b5{grid-column:span 1}
+  .b{padding:28px}
+  .road-line,.row{grid-template-columns:1fr}
+  form.spot{padding:26px 20px}
+  .cta-box{padding:80px 22px}
+  .statement{padding:120px 0}
+  .nav img{height:16px}
+  .nav .btn{padding:11px 16px;font-size:13px}
+  .foot-links{gap:44px}
+  .hero-content{margin-top:-24vh}
+  }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .statement .word{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav" id="nav">
+    <a href="#top" aria-label="Metrum home"><img src="assets/metrum-logo-white.png" alt="Metrum"></a>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#waitlist" class="btn btn-orange magnetic">Join waitlist</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <canvas id="dust"></canvas>
+    <div class="beam"></div>
+    <div class="beam b2"></div>
+    <div class="cursor-glow" id="cglow"></div>
+    <div class="gear-glow" id="gearGlow"></div>
+    <canvas id="gear" aria-hidden="true"></canvas>
+    <div class="hero-fade"></div>
+  </div>
+  <div class="hero-content" id="heroContent">
+    <h1>
+      <span class="line"><span class="w">Every job.</span></span>
+      <span class="line"><span class="w">Done right.</span></span>
+      <span class="line"><span class="w grad">Step by step.</span></span>
+    </h1>
+    <p class="h-in">Metrum is an AI guidance system that walks your workers through every job, one verified step at a time. Faster training, fewer mistakes, consistent quality on every shift.</p>
+    <div class="hero-ctas h-in">
+      <a href="#waitlist" class="btn btn-orange magnetic">Join the waitlist
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a>
+      <a href="#how" class="btn btn-line magnetic">How it works</a>
+    </div>
+  </div>
+  <div class="scroll-cue h-in"><i></i>SCROLL</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-label">Built for the shop floor</div>
+  <div class="track">
+    <span>CNC machining</span><span>Automotive</span><span>Aerospace</span><span>Medical devices</span><span>Mould &amp; die</span><span>Industrial equipment</span><span>Contract manufacturing</span><span>Metal fabrication</span>
+    <span>CNC machining</span><span>Automotive</span><span>Aerospace</span><span>Medical devices</span><span>Mould &amp; die</span><span>Industrial equipment</span><span>Contract manufacturing</span><span>Metal fabrication</span>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap">
+    <span class="eyebrow rv">Why Metrum</span>
+    <p id="statement" style="margin-top:28px">Most of what it takes to run a job well lives in the heads of a few experienced people. When they're busy, away or retired, <span class="hl">the work slows down and mistakes go up.</span> Metrum puts that knowledge in front of every worker, every time.</p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow rv">The problem</span>
+        <h2 class="rv">The shop floor runs on knowledge <span class="soft">that's walking out the door.</span></h2>
+      </div>
+      <p class="lead rv">Manufacturers are being squeezed from both sides: experienced people are leaving, and new hires take months to get productive.</p>
+    </div>
+
+    <div class="bento">
+      <div class="spot b b1 stat rv">
+        <div class="halo"></div>
+        <div class="num">01 · WORKFORCE</div>
+        <div>
+          <div class="big"><span id="count">0</span><em>K</em></div>
+          <p class="lead">skilled trades workers in Canada were expected to retire between 2019 and 2028. Their experience has to go somewhere.</p>
+          <span class="src">SOURCE: GOVERNMENT OF CANADA, CIMM LABOUR SHORTAGES SNAPSHOT (2024)</span>
+        </div>
+      </div>
+      <div class="spot b b2 rv">
+        <div class="b-top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div><span class="num">02</span></div>
+        <div><h3>New hires take months</h3><p>Training pulls your best people off the machines, and it still takes months before a new operator works on their own.</p></div>
+      </div>
+      <div class="spot b b3 rv">
+        <div class="b-top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></div><span class="num">03</span></div>
+        <div><h3>Mistakes become scrap</h3><p>A wrong offset, the wrong tool or a badly seated part costs material, machine time and sometimes a crash.</p></div>
+      </div>
+      <div class="spot b b4 rv">
+        <div class="b-top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><span class="num">04</span></div>
+        <div><h3>Paper gets skipped</h3><p>Setup sheets and binders are hard to follow at the machine, so every shift does the job a little differently.</p></div>
+      </div>
+      <div class="spot b b5 rv">
+        <div class="b-top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16 7h5M16 11h5"/></svg></div><span class="num">05</span></div>
+        <div><h3>Fewer people coming in</h3><p>Fewer young people are choosing the trades, so every experienced worker you lose is harder to replace.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="wrap how-grid">
+    <div class="how-left">
+      <span class="eyebrow rv">How it works</span>
+      <h2 class="rv">Your best operator, <span class="soft">next to every worker.</span></h2>
+      <p class="lead rv">Metrum turns the way your best people work into live guidance at the machine, then confirms each step before the next one starts.</p>
+    </div>
+    <div class="how-steps">
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="hs">
+        <span class="k">01 — CAPTURE</span>
+        <h3>Record the right way.</h3>
+        <p>We build each job's procedure from your setup sheets, your programs and your most experienced people doing the work.</p>
+        <div class="tags"><span>Setup sheets</span><span>Programs</span><span>Expert know-how</span></div>
+      </div>
+      <div class="hs">
+        <span class="k">02 — GUIDE</span>
+        <h3>Show it at the machine.</h3>
+        <p>Workers see one clear step at a time, on smart safety glasses or a screen, with the exact tool, part or fixture pointed out.</p>
+        <div class="tags"><span>Smart safety glasses</span><span>Station screen</span></div>
+      </div>
+      <div class="hs">
+        <span class="k">03 — VERIFY</span>
+        <h3>Check before moving on.</h3>
+        <p>Cameras and AI confirm each step was done right. If something's off, the worker knows right away, before it turns into scrap.</p>
+        <div class="tags"><span>Computer vision</span><span>Real-time checks</span></div>
+      </div>
+      <div class="hs">
+        <span class="k">04 — IMPROVE</span>
+        <h3>See where jobs go wrong.</h3>
+        <p>Every step is logged, so you can see which setups cause trouble, where training is needed and how long jobs really take.</p>
+        <div class="tags"><span>Step-level data</span><span>Shift comparisons</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow rv">Benefits</span>
+        <h2 class="rv">Better for everyone <span class="soft">on the floor.</span></h2>
+      </div>
+      <p class="lead rv">Designed with the people who run the shop, supervise it and do the work.</p>
+    </div>
+    <div class="ben-grid">
+      <div class="spot ben rv">
+        <span class="who">Owners &amp; plant managers</span>
+        <h3>Less scrap. More output.</h3>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Fewer setup errors, less rework, fewer crashes</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>New hires productive sooner</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Know-how stays in the shop, even after people leave</li>
+        </ul>
+      </div>
+      <div class="spot ben rv">
+        <span class="who">Supervisors &amp; leads</span>
+        <h3>Fewer interruptions.</h3>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>No more answering the same questions all day</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>The same procedure on every shift</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Clear view of which jobs cause problems</li>
+        </ul>
+      </div>
+      <div class="spot ben rv">
+        <span class="who">Operators</span>
+        <h3>Confidence at the machine.</h3>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Always know the next step</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Instant confirmation it was done right</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Learn new jobs faster</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="road">
+  <div class="wrap">
+    <span class="eyebrow rv">Roadmap</span>
+    <h2 class="rv">Starting with CNC. <span class="soft">Built for every station.</span></h2>
+    <div class="road-line">
+      <div class="bar"><i id="roadFill"></i></div>
+      <div class="ph now rv"><span class="when">Now</span><h3>CNC setup guidance</h3><p>Building the first version with founding partner shops.</p></div>
+      <div class="ph rv"><span class="when">Next</span><h3>Full CNC operation</h3><p>Tool changes, in-process checks and first-article inspection.</p></div>
+      <div class="ph rv"><span class="when">Later</span><h3>Every station</h3><p>Assembly, fabrication, packaging and other manual work.</p></div>
+      <div class="ph rv"><span class="when">Vision</span><h3>Plant-wide insight</h3><p>One view of how every job runs, on every shift.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <div class="orb"></div>
+      <span class="eyebrow" style="position:relative">Founding partners</span>
+      <h2>Help shape what we build.</h2>
+      <p class="lead">We're working with a small group of manufacturers to build Metrum. Joining the waitlist is free and doesn't commit you to anything.</p>
+      <div class="perks"><span>Early access</span><span>Founding pricing</span><span>A say in the product</span><span>No commitment</span></div>
+      <a href="#waitlist" class="btn btn-orange magnetic" style="position:relative">Join the waitlist
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div class="wrap wl-grid">
+    <div class="wl-left">
+      <span class="eyebrow rv">Waitlist</span>
+      <h2 class="rv">Join the <span class="soft">Metrum waitlist.</span></h2>
+      <p class="lead rv">It takes about 3 minutes. Your answers tell us what to build first and how to price it fairly.</p>
+      <ul class="rv">
+        <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Your answers stay private and are never shared or sold.</li>
+        <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>We'll only contact you about Metrum.</li>
+        <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8"/></svg>Fields marked * are required.</li>
+      </ul>
+    </div>
+
+    <div>
+      <form id="waitlistForm" class="spot rv" novalidate>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="New Metrum waitlist signup">
+
+        <fieldset>
+          <legend>01 · About you</legend>
+          <div class="row">
+            <div class="field"><label for="name">Full name *</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="role">Job title *</label><input type="text" id="role" name="job_title" required placeholder="e.g. Plant manager"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="email">Work email *</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+            <div class="field"><label for="phone">Phone <small>(optional)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="company">Company *</label><input type="text" id="company" name="company" required autocomplete="organization"></div>
+            <div class="field"><label for="location">City / province *</label><input type="text" id="location" name="location" required placeholder="e.g. Vaughan, ON"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>02 · Your shop</legend>
+          <div class="row">
+            <div class="field"><label for="industry">Main industry</label>
+              <select id="industry" name="industry"><option value="">Select…</option><option>Job shop / contract machining</option><option>Automotive</option><option>Aerospace &amp; defence</option><option>Medical devices</option><option>Industrial equipment</option><option>Mould &amp; die / tooling</option><option>Energy, oil &amp; gas</option><option>Other</option></select></div>
+            <div class="field"><label for="employees">Shop floor employees</label>
+              <select id="employees" name="shop_floor_employees"><option value="">Select…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>500+</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="machines">Number of CNC machines</label>
+              <select id="machines" name="cnc_machines"><option value="">Select…</option><option>None</option><option>1–5</option><option>6–15</option><option>16–40</option><option>40+</option></select></div>
+            <div class="field"><label for="shifts">Shifts per day</label>
+              <select id="shifts" name="shifts"><option value="">Select…</option><option>1</option><option>2</option><option>3 / 24-7</option></select></div>
+          </div>
+          <div class="field"><span class="q">Type of production</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="production_type" value="High-mix, low volume"><span>High-mix, low volume</span></label>
+              <label class="chip"><input type="radio" name="production_type" value="Low-mix, high volume"><span>Low-mix, high volume</span></label>
+              <label class="chip"><input type="radio" name="production_type" value="A bit of both"><span>A bit of both</span></label>
+            </div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>03 · Your challenges</legend>
+          <div class="field"><span class="q">Biggest problems today <small>(pick all that apply)</small></span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="challenges" value="Finding skilled workers"><span>Finding skilled workers</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Training takes too long"><span>Training takes too long</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Setup errors / scrap"><span>Setup errors &amp; scrap</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Machine crashes"><span>Machine crashes</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Long setup times"><span>Long setup times</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Inconsistency between shifts"><span>Inconsistent shifts</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Experienced workers retiring"><span>Experienced workers retiring</span></label>
+              <label class="chip"><input type="checkbox" name="challenges" value="Quality issues"><span>Quality issues</span></label>
+            </div></div>
+          <div class="row">
+            <div class="field"><label for="ramp">Time until a new operator runs setups alone</label>
+              <select id="ramp" name="time_to_independent"><option value="">Select…</option><option>Under 1 month</option><option>1–3 months</option><option>3–6 months</option><option>6–12 months</option><option>Over a year</option></select></div>
+            <div class="field"><label for="training">How you train new operators now</label>
+              <select id="training" name="current_training"><option value="">Select…</option><option>Shadowing an experienced operator</option><option>Written setup sheets</option><option>Formal training program</option><option>Videos</option><option>Mix of the above</option></select></div>
+          </div>
+          <div class="field"><label for="cost">Rough cost of one bad setup <small>(scrap, rework, downtime)</small></label>
+            <select id="cost" name="cost_of_bad_setup"><option value="">Select…</option><option>Under $500</option><option>$500–$2,000</option><option>$2,000–$10,000</option><option>Over $10,000</option><option>Not sure</option></select></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>04 · Pricing &amp; fit</legend>
+          <div class="field"><span class="q">If Metrum worked as described, what would you pay per machine, per month?</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="willing_to_pay_monthly" value="Under $50"><span>Under $50</span></label>
+              <label class="chip"><input type="radio" name="willing_to_pay_monthly" value="$50–$150"><span>$50–$150</span></label>
+              <label class="chip"><input type="radio" name="willing_to_pay_monthly" value="$150–$300"><span>$150–$300</span></label>
+              <label class="chip"><input type="radio" name="willing_to_pay_monthly" value="$300–$500"><span>$300–$500</span></label>
+              <label class="chip"><input type="radio" name="willing_to_pay_monthly" value="$500+"><span>$500+</span></label>
+              <label class="chip"><input type="radio" name="willing_to_pay_monthly" value="Need to see results first"><span>Need to see results first</span></label>
+            </div></div>
+          <div class="row">
+            <div class="field"><label for="model">Preferred pricing</label>
+              <select id="model" name="pricing_model"><option value="">Select…</option><option>Monthly per machine</option><option>Monthly per worker</option><option>One-time hardware + monthly software</option><option>Annual site licence</option><option>Not sure yet</option></select></div>
+            <div class="field"><label for="device">Preferred device</label>
+              <select id="device" name="preferred_device"><option value="">Select…</option><option>Smart safety glasses</option><option>Screen / tablet at the machine</option><option>Either works</option><option>Not sure</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="decision">Who approves a purchase like this?</label>
+              <select id="decision" name="decision_maker"><option value="">Select…</option><option>I would</option><option>I'd recommend it to the decision maker</option><option>Someone else decides</option></select></div>
+            <div class="field"><label for="timeline">When would you want to start?</label>
+              <select id="timeline" name="timeline"><option value="">Select…</option><option>As soon as possible</option><option>In 3–6 months</option><option>In 6–12 months</option><option>Just exploring</option></select></div>
+          </div>
+          <div class="field"><span class="q">Open to a pilot in your shop?</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="pilot_interest" value="Yes, interested in a pilot"><span>Yes, let's talk</span></label>
+              <label class="chip"><input type="radio" name="pilot_interest" value="Maybe, depends on details"><span>Maybe</span></label>
+              <label class="chip"><input type="radio" name="pilot_interest" value="Just keep me updated"><span>Just keep me updated</span></label>
+            </div></div>
+        </fieldset>
+
+        <fieldset style="margin-bottom:12px">
+          <legend>05 · Anything else</legend>
+          <div class="field"><label for="notes">What would make Metrum a must-have for you? <small>(optional)</small></label>
+            <textarea id="notes" name="notes" placeholder="Jobs that always go wrong, concerns, must-have features…"></textarea></div>
+        </fieldset>
+
+        <label class="consent"><input type="checkbox" id="consent" name="consent" value="yes" required> I agree that Metrum can contact me about the waitlist and early access. *</label>
+        <button type="submit" class="btn btn-orange" id="submitBtn"><span id="btnText">Join the waitlist</span>
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></button>
+        <div class="form-msg" id="formMsg" role="alert"></div>
+      </form>
+
+      <div class="spot success" id="success">
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg></div>
+        <h3>You're on the list.</h3>
+        <p>Thanks for helping shape Metrum. We'll be in touch soon, and if you're open to a pilot, we'll reach out to set up a quick call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow rv">FAQ</span>
+      <h2 class="rv">Questions <span class="soft">manufacturers ask.</span></h2>
+      <p class="lead rv">Something else? Email <a href="mailto:support@metrum.ca" style="color:var(--orange-2)">support@metrum.ca</a></p>
+    </div>
+    <div class="rv">
+      <div class="qa open"><button aria-expanded="true">Is Metrum available today?<span class="pm"></span></button><div class="ans"><p>Not yet. We're building the first version now, starting with CNC setup, together with a small group of founding partner shops. Join the waitlist to get early access.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Do I need to change my machines or software?<span class="pm"></span></button><div class="ans"><p>No. Metrum works alongside the machines, programs and processes you already have. It guides the worker. It doesn't control the machine.</p></div></div>
+      <div class="qa"><button aria-expanded="false">What about our confidential parts and processes?<span class="pm"></span></button><div class="ans"><p>We know shop data is sensitive. Your procedures and data stay yours, and we're happy to sign an NDA before any pilot discussion.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Does it replace experienced machinists?<span class="pm"></span></button><div class="ans"><p>No. Metrum is built from your experienced people's knowledge. It frees them from repeating instructions so they can focus on the work only they can do.</p></div></div>
+      <div class="qa"><button aria-expanded="false">What does a pilot involve?<span class="pm"></span></button><div class="ans"><p>A pilot starts with one or two machines and a few common jobs. We map the setup steps with your team, run guided setups and measure the effect on setup time and errors.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="assets/metrum-logo-white.png" alt="Metrum">
+        <p>Step-by-step AI guidance for manufacturing workers. Built in Ontario, Canada.</p>
+      </div>
+      <div class="foot-links">
+        <div><strong>Product</strong><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#benefits">Benefits</a></div>
+        <div><strong>Company</strong><a href="#waitlist">Waitlist</a><a href="#faq">FAQ</a><a href="mailto:support@metrum.ca">Contact</a></div>
+      </div>
+    </div>
+    <div class="giant">METRUM</div>
+    <div class="copy"><span>© <span id="yr">2026</span> Metrum. All rights reserved.</span><span>metrum.ca</span></div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/metrum-gear.js"></script>
+<script>
+/* ===== SETTINGS: paste your Formspree form URL here (see README) ===== */
+const FORM_ENDPOINT = "https://formspree.io/f/mljnbwlo";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = window.matchMedia('(pointer:fine)').matches;
+
+/* Nav state */
+const nav = document.getElementById('nav');
+const navState = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', navState, {passive:true}); navState();
+
+/* Spotlight cards */
+document.querySelectorAll('.spot').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* Hero cursor glow */
+const cg = document.getElementById('cglow'), hero = document.querySelector('.hero');
+if (fine) hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); cg.style.left = (e.clientX - r.left) + 'px'; cg.style.top = (e.clientY - r.top) + 'px'; });
+
+/* Floating dust */
+(function(){
+  const c = document.getElementById('dust'), x = c.getContext('2d'); let w, h, dpr, P = [];
+  function size(){ dpr = Math.min(devicePixelRatio || 1, 2); w = c.offsetWidth; h = c.offsetHeight; c.width = w*dpr; c.height = h*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    P = Array.from({length: Math.round(w*h/14000)}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.3+.2, v:Math.random()*.25+.05, a:Math.random()*.5+.1, o:Math.random()<.35})); }
+  size(); addEventListener('resize', size);
+  function tick(){ x.clearRect(0,0,w,h);
+    for (const p of P){ p.y -= p.v; p.x += Math.sin(p.y*.01)*.1; if (p.y < -5){ p.y = h+5; p.x = Math.random()*w; }
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283); x.fillStyle = p.o ? `rgba(255,150,70,${p.a})` : `rgba(255,255,255,${p.a*.7})`; x.fill(); }
+    if (!reduce) requestAnimationFrame(tick); }
+  tick();
+})();
+
+/* FAQ accordion */
+document.querySelectorAll('.qa').forEach(q => {
+  const b = q.querySelector('button'), a = q.querySelector('.ans');
+  if (q.classList.contains('open')) a.style.height = a.scrollHeight + 'px';
+  b.addEventListener('click', () => {
+    const open = q.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    a.style.height = open ? a.scrollHeight + 'px' : '0px';
+  });
+});
+addEventListener('resize', () => document.querySelectorAll('.qa.open .ans').forEach(a => a.style.height = a.scrollHeight + 'px'));
+
+/* Statement: split into words */
+const st = document.getElementById('statement');
+(function split(node){
+  [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.append(t); else { const s = document.createElement('span'); s.className = 'word'; s.textContent = t; frag.append(s);} });
+      n.replaceWith(frag);
+    } else split(n);
+  });
+})(st);
+
+/* ===== 3D gear ===== */
+const gear = window.MetrumGear ? MetrumGear.initGear(document.getElementById('gear')) : null;
+if (gear){
+  const heroEl = document.querySelector('.hero');
+  const upd = () => { const r = heroEl.getBoundingClientRect(); gear.setScroll(Math.min(Math.max(-r.top / r.height, 0), 1)); };
+  addEventListener('scroll', upd, {passive:true}); upd();
+  new IntersectionObserver(([e]) => gear.setRunning(e.isIntersecting)).observe(heroEl);
+}
+
+/* ===== Motion (GSAP) ===== */
+if (window.gsap && window.ScrollTrigger && !reduce){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Smooth scroll */
+  if (window.Lenis){
+    const lenis = new Lenis({lerp:.09, smoothWheel:true});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); if (id.length < 2) return; const t = document.querySelector(id); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, {offset: id === '#top' ? 0 : -90, duration:1.4});
+    }));
+  }
+
+  /* Hero intro */
+  const intro = gsap.timeline({defaults:{ease:'expo.out'}});
+  intro.from('#gear', {y:120, opacity:0, duration:2.4})
+       .from('#gearGlow', {opacity:0, duration:2.4}, 0)
+       .from('.beam', {opacity:0, duration:2}, 0)
+       .from('.hero h1 .w', {yPercent:110, duration:1.4, stagger:.12}, .35)
+       .from('.h-in', {y:24, opacity:0, duration:1.2, stagger:.1}, .8);
+
+  /* Hero scroll: content lifts away, gear rises */
+  gsap.timeline({scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}})
+      .to('#heroContent', {y:-160, opacity:0, filter:'blur(10px)', ease:'none'}, 0)
+      .to('#gearGlow', {y:-160, opacity:.5, ease:'none'}, 0)
+      .to('.beam', {opacity:0, ease:'none'}, 0)
+      .to('.scroll-cue', {opacity:0, duration:.2}, 0);
+
+  /* Generic reveals */
+  gsap.utils.toArray('.rv').forEach(el => {
+    gsap.from(el, {y:50, opacity:0, duration:1.2, ease:'expo.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+  });
+
+  /* Statement word fill */
+  gsap.to('#statement .word', {opacity:1, stagger:.05, ease:'none',
+    scrollTrigger:{trigger:'#statement', start:'top 80%', end:'bottom 45%', scrub:true}});
+
+  /* Counter */
+  const cnt = {v:0};
+  ScrollTrigger.create({trigger:'.stat', start:'top 80%', once:true, onEnter:() =>
+    gsap.to(cnt, {v:700, duration:2.2, ease:'power3.out', onUpdate:() => document.getElementById('count').textContent = Math.round(cnt.v)})});
+
+  /* How it works rail + active steps */
+  gsap.to('#railFill', {scaleY:1, ease:'none', scrollTrigger:{trigger:'.how-steps', start:'top 60%', end:'bottom 60%', scrub:true}});
+  document.querySelectorAll('.hs').forEach(s => ScrollTrigger.create({trigger:s, start:'top 62%', end:'bottom 38%', toggleClass:{targets:s, className:'on'}}));
+
+  /* Roadmap line */
+  gsap.to('#roadFill', {scaleX:1, ease:'none', scrollTrigger:{trigger:'.road-line', start:'top 85%', end:'top 40%', scrub:true}});
+
+  /* CTA orb rise */
+  gsap.from('.cta-box .orb', {yPercent:18, opacity:.3, ease:'none', scrollTrigger:{trigger:'.cta-box', start:'top bottom', end:'center center', scrub:true}});
+
+  /* Giant footer word */
+  gsap.from('.giant', {yPercent:40, opacity:0, ease:'none', scrollTrigger:{trigger:'footer', start:'top bottom', end:'bottom bottom', scrub:true}});
+
+  /* Magnetic buttons */
+  if (fine) document.querySelectorAll('.magnetic').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, {x:(e.clientX-r.left-r.width/2)*.25, y:(e.clientY-r.top-r.height/2)*.35, duration:.4, ease:'power3.out'}); });
+    b.addEventListener('pointerleave', () => gsap.to(b, {x:0, y:0, duration:.7, ease:'elastic.out(1,.4)'}));
+  });
+} else {
+  document.querySelectorAll('#statement .word').forEach(w => w.style.opacity = 1);
+  document.getElementById('count').textContent = '700';
+  document.querySelectorAll('.hs').forEach(s => s.classList.add('on'));
+}
+
+/* ===== Waitlist form ===== */
+const form = document.getElementById('waitlistForm'), msg = document.getElementById('formMsg'),
+      btnText = document.getElementById('btnText'), btn = document.getElementById('submitBtn'), success = document.getElementById('success');
+form.addEventListener('submit', async e => {
+  e.preventDefault(); msg.className = 'form-msg'; msg.textContent = '';
+  const missing = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+  if (missing.length){ err('Please fill in the required fields marked with *.'); missing[0].focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())){ err('Please enter a valid email address.'); form.email.focus(); return; }
+  if (FORM_ENDPOINT.includes('YOUR_FORM_ID')){ err('The form isn\'t connected yet. Add your Formspree URL in the page settings.'); return; }
+  const payload = {};
+  for (const [k,v] of new FormData(form).entries()) payload[k] = payload[k] ? payload[k] + ', ' + v : v;
+  btn.disabled = true; btnText.textContent = 'Sending…';
+  try{
+    const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    if (!r.ok) throw 0;
+    form.style.display = 'none'; success.style.display = 'block';
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }catch(_){ err('Something went wrong. Please try again, or email support@metrum.ca.'); }
+  finally{ btn.disabled = false; btnText.textContent = 'Join the waitlist'; }
+});
+function err(t){ msg.textContent = t; msg.className = 'form-msg err'; }
+</script>
+</body>
+</html>
