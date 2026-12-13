@@ -638,7 +638,7 @@ footer{position:relative;padding:90px 0 36px;border-top:1px solid var(--stroke);
     <div>
       <span class="eyebrow rv">FAQ</span>
       <h2 class="rv">Questions <span class="soft">manufacturers ask.</span></h2>
-      <p class="lead rv">Something else? Email <a href="mailto:hello@metrum.ca" style="color:var(--orange-2)">hello@metrum.ca</a></p>
+      <p class="lead rv">Something else? Email <a href="mailto:support@metrum.ca" style="color:var(--orange-2)">support@metrum.ca</a></p>
     </div>
     <div class="rv">
       <div class="qa open"><button aria-expanded="true">Is Metrum available today?<span class="pm"></span></button><div class="ans"><p>Not yet. We're building the first version now, starting with CNC setup, together with a small group of founding partner shops. Join the waitlist to get early access.</p></div></div>
@@ -660,7 +660,7 @@ footer{position:relative;padding:90px 0 36px;border-top:1px solid var(--stroke);
       </div>
       <div class="foot-links">
         <div><strong>Product</strong><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#benefits">Benefits</a></div>
-        <div><strong>Company</strong><a href="#waitlist">Waitlist</a><a href="#faq">FAQ</a><a href="mailto:hello@metrum.ca">Contact</a></div>
+        <div><strong>Company</strong><a href="#waitlist">Waitlist</a><a href="#faq">FAQ</a><a href="mailto:support@metrum.ca">Contact</a></div>
       </div>
     </div>
     <div class="giant">METRUM</div>
@@ -674,7 +674,7 @@ footer{position:relative;padding:90px 0 36px;border-top:1px solid var(--stroke);
 <script src="assets/vendor/metrum-gear.js"></script>
 <script>
 /* ===== SETTINGS: paste your Formspree form URL here (see README) ===== */
-const FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORM_ENDPOINT = "https://formspree.io/f/mljnbwlo";
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -829,7 +829,7 @@ form.addEventListener('submit', async e => {
     if (!r.ok) throw 0;
     form.style.display = 'none'; success.style.display = 'block';
     if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }catch(_){ err('Something went wrong. Please try again, or email hello@metrum.ca.'); }
+  }catch(_){ err('Something went wrong. Please try again, or email support@metrum.ca.'); }
   finally{ btn.disabled = false; btnText.textContent = 'Join the waitlist'; }
 });
 function err(t){ msg.textContent = t; msg.className = 'form-msg err'; }
